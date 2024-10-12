@@ -295,10 +295,13 @@ Check if builder is being used...
 
 `docker buildx inspect --bootstrap`
 
-
-(make sure you log in before pushing to ECR)
+make sure you log in before pushing to ECR
 
 `aws ecr-public get-login-password --region us-east-1 | docker login --username AWS --password-stdin public.ecr.aws/f0d1e9f6`
+
+use below if you need to use a profile
+
+`aws ecr-public get-login-password --region us-east-1 --profile <your_profile_name> | docker login --username AWS --password-stdin public.ecr.aws/f0d1e9f6`
 
 Build the multi-architecture image and push it to your ECR repository:
 
