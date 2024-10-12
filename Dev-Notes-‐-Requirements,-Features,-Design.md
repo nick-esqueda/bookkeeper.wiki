@@ -2,7 +2,7 @@
 
 keep an inventory of books lacey has, and record what she's read/not read.
 
-## Requirements & Features
+# Requirements & Features
 
 CRUD books
 
@@ -48,9 +48,9 @@ book tags
   - "tag" books with certain tags, ex: "summer", "scary", "wholesome"
 
 
-## API Endpoints:
+# API Endpoints
 
-### Book Categories
+## Book Categories
 
 `GET /book-categories`
 
@@ -62,7 +62,7 @@ book tags
 
 `DELETE /book-categories/{categoryId}`
 
-### Books
+## Books
 
 `GET /books?query={},readStatus={},categoryId={},bookTagIds={},sortBy={},sortDir={},pageNum={},pageSize={}`
 
@@ -74,13 +74,13 @@ book tags
 
 `DELETE /books/{bookId}`
 
-### Book Tags
+## Book Tags
 
 `GET /book-tags?sortBy={},sortDir={},pageNum={},pageSize={}`
 
-  - fast-follow: search
+- fast-follow: search
 
-    - this enables searching for a tag when user wants to filter books by tags.
+  - this enables searching for a tag when user wants to filter books by tags.
 
 `POST /book-tags`
 
