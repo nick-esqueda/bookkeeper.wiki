@@ -130,3 +130,61 @@ Login Succeeded
 nicke@legion:~/programming/projects/lacey-bees-book-inventory/backend
 $ docker buildx build --platform linux/amd64,linux/arm64 -t public.ecr.aws/f0d1e9f6/lacey-bees-book-inventory-image-repo:latest --push .
 ```
+
+## GET Tags failing due SQL syntax error for certain tags
+
+### Problem
+
+When filtering by only certain tags, the GET /tags call was failing.
+
+Original error message: 
+
+`Unhandled exception: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select count(b.*) FROM books b
+JOIN books_book_tags jt ON b.id = jt.book_id
+WHERE (? IS NULL OR b.read_status = ?)
+  AND (? IS NULL OR b.book_category_id = ?)
+  AND (jt.book_tag_id IN (?))
+GROUP BY b.id
+HAVING COUNT(DISTINCT jt.book_tag_id) >= ?
+] [You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '*) FROM books b
+JOIN books_book_tags jt ON b.id = jt.book_id
+WHERE (null IS NULL' at line 1] [n/a]; SQL [n/a]`
+
+### Root cause
+
+Caused by Spring Boot pagination (expecting Page<Book> from repository method)
+
+Spring Boot automatically generates and uses a query to get a count of the results of your query, *based off your query*, under the hood when pagination is needed. If the result set is small, then SB optimizes and doesn't run the count query. If big, then it needs to run the query. 
+
+NOTE: `nativeQuery = true` is also involved in this logic.
+
+However, this count query sometimes is generated incorrectly by Spring Boot, especially when using `GROUP BY`/`HAVING COUNT(...)` - the SQL syntax ends up being incorrect.
+
+That explains the query failed for some tags, but not all. *Only tags with a large book count triggered the incorrect count query*
+
+Your query:
+```
+SELECT b.*
+FROM books b
+JOIN books_book_tags jt ON b.id = jt.book_id
+WHERE (:readStatus IS NULL OR b.read_status = :readStatus)
+  AND (:bookCategoryId IS NULL OR b.book_category_id = :bookCategoryId)
+  AND (jt.book_tag_id IN :bookTagIds)
+GROUP BY b.id
+HAVING COUNT(DISTINCT jt.book_tag_id) >= :bookTagCount
+```
+
+Spring Boot's count query:
+```
+select count(b.*) FROM books b
+JOIN books_book_tags jt ON b.id = jt.book_id
+WHERE (? IS NULL OR b.read_status = ?)
+  AND (? IS NULL OR b.book_category_id = ?)
+  AND (jt.book_tag_id IN (?))
+GROUP BY b.id
+HAVING COUNT(DISTINCT jt.book_tag_id) >= ?
+```
+
+### Solution
+
+Provide your own count query to the `@Query` annotation for Spring Boot to use when paginating large result sets.
