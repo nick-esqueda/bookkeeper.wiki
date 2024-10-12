@@ -78,7 +78,7 @@ The "default" builder was still being used, which uses the "docker" driver, whic
 
 Had to set the builder being used to a new one using `docker buildx use <name>`. Check below terminal session.
 
-NOTE: for some reason, `docker buildx use` wasn't switching to `mybuilder`. It switched to the `kind_joliot` random name builder though. Not sure why docker prevented using `mybuilder`.
+NOTE: for some reason, `docker buildx use` wasn't switching to `mybuilder`. It switched to the `kind_joliot` random name builder though. Not sure why docker prevented using `mybuilder`. Try `docker buildx use --default <name>` if it happens again.
 
 ```
 nicke@legion:~/programming/projects/lacey-bees-book-inventory/backend
