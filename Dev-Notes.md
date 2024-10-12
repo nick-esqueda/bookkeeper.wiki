@@ -1,1 +1,0 @@
-This page holds notes for development.
