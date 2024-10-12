@@ -1,6 +1,4 @@
-# Previous Issues
-
-## t2.micro Freezing & Crashing
+# t2.micro Freezing & Crashing
 
 on t2.micro instance, after running aws s3 commands (most of the time) kswapd0 would use 99% CPU and crash/freeze the instance. had to stop and start the instance to be able to SSH back in.
 
@@ -39,7 +37,7 @@ after rebooting, checked docker logs. below is output
 2024-06-13T04:45:34.152Z  INFO 1 --- [lacey-bees-book-inventory-api] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
 ```
 
-## Can't log in to AWS ECR from Windows
+# Can't log in to AWS ECR from Windows
 
 On Window laptop, got this error when trying to do the login step before building/pushing new image to ECR
 
@@ -49,7 +47,7 @@ $ aws ecr-public get-login-password --region us-east-1 | docker login --username
 Error saving credentials: error storing credentials - err: exit status 1, out: `error storing credentials - err: exit status 1, out: `The stub received bad data.``
 ```
 
-### Workaround
+## Workaround
 
 Did this as a workaround 
 
@@ -70,11 +68,11 @@ https://docs.docker.com/engine/reference/commandline/login/#credential-stores
 Login Succeeded
 ```
 
-## Docker buildx command failing
+# Docker buildx command failing
 
 After doing AWS ECR login, the command to create multi-architecture images failed, even after creating a docker builder.
 
-### Root cause
+## Root cause
 
 The "default" builder was still being used, which uses the "docker" driver, which doesn't support multi-architecture. 
 
@@ -131,9 +129,9 @@ nicke@legion:~/programming/projects/lacey-bees-book-inventory/backend
 $ docker buildx build --platform linux/amd64,linux/arm64 -t public.ecr.aws/f0d1e9f6/lacey-bees-book-inventory-image-repo:latest --push .
 ```
 
-## GET Tags failing due SQL syntax error for certain tags
+# GET Tags failing due SQL syntax error for certain tags
 
-### Problem
+## Problem
 
 When filtering by only certain tags, the GET /tags call was failing.
 
@@ -150,7 +148,7 @@ HAVING COUNT(DISTINCT jt.book_tag_id) >= ?
 JOIN books_book_tags jt ON b.id = jt.book_id
 WHERE (null IS NULL' at line 1] [n/a]; SQL [n/a]`
 
-### Root cause
+## Root cause
 
 Caused by Spring Boot pagination (expecting Page<Book> from repository method)
 
@@ -185,6 +183,6 @@ GROUP BY b.id
 HAVING COUNT(DISTINCT jt.book_tag_id) >= ?
 ```
 
-### Solution
+## Solution
 
 Provide your own count query to the `@Query` annotation for Spring Boot to use when paginating large result sets.
