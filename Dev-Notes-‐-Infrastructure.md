@@ -1,4 +1,4 @@
-## DEPLOYMENT DETAILS
+# DEPLOYMENT DETAILS
 
 EC2 Setup
 
@@ -51,7 +51,7 @@ Frontend Setup:
 - configure DNS settings
 
 
-## PROD INFRA/OPS PLAN
+# PROD INFRA/OPS PLAN
 
 schedule cronjob to run daily backups [DONE]
 
@@ -70,7 +70,7 @@ figure out way to stop the instance at night, but retain an IP address (like an 
   - GOAL: be able to stop/start instance without manual setup to get app fully running again.
 
 
-## AMAZON LINUX 2 SETUP
+# AMAZON LINUX 2 SETUP
 
 note: must use a micro EC2 instance type or larger. mysql startup on nano instances fail due to low memory.
 
@@ -172,7 +172,7 @@ start containers
 
 
 
-## HOW TO BACK UP DB
+# HOW TO BACK UP DB
 
 copy the backup-mysql-to-s3.sh to the EC2 instance with `scp`
 
@@ -199,7 +199,7 @@ cron job output logs will go to /var/log/<script-name>.log
 NOTE: the backup script will replace "~/backup.sql" with the just-created backup by symlinking to the backup on the EBS volume.
 
 
-## NGINX CONFIG
+# NGINX CONFIG
 
 `/etc/nginx/conf.d/api.laceybeesbookinventory.nickesqueda.com.conf`
 
@@ -218,7 +218,7 @@ server {
 }
 ```
 
-## EBS VOLUME NOTES
+# EBS VOLUME NOTES
 
 NOTE: the device name may be different on the machine vs. in the AWS console, because the kernel may rename it.
 
@@ -226,7 +226,7 @@ NOTE! you must unmount the EBS volume before detaching it from the instance.
 sudo umount /mnt/ebs-volume
 
 
-## CERTBOT NOTES
+# CERTBOT NOTES
 
 NOTE! don't need to do any certbot stuff now - app will not use HTTPS to work around lacey's browser cert issue.
 
@@ -273,7 +273,7 @@ IMPORTANT NOTES:
    renew *all* of your certificates, run "certbot renew"
 
 
-## t4g INSTANCE NOTES:
+# t4g INSTANCE NOTES:
 
 !!! FREE TRIAL for t4g.small! it ends at end of 2024!!
 
@@ -314,7 +314,7 @@ also make sure that compose-prod.yaml pulls the mysql image compatible with ARM 
 
 
 
-## MISC:
+# MISC:
 
 cURL to create a book:
 
