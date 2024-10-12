@@ -186,3 +186,31 @@ HAVING COUNT(DISTINCT jt.book_tag_id) >= ?
 ## Solution
 
 Provide your own count query to the `@Query` annotation for Spring Boot to use when paginating large result sets.
+
+```
+  @Query(
+      value = FIND_BOOKS_USING_TAG_FILTER,
+      // BUGFIX: provide custom count query to Spring JPA or else JPA will generate a count query
+      // with incorrect syntax when pagination is needed (for tags having a higher book count)
+      countQuery = FIND_BOOKS_USING_TAG_FILTER_COUNT_QUERY,
+      nativeQuery = true)
+  Page<Book> findBooksUsingTagFilter(
+      @Param("readStatus") String readStatus,
+      @Param("bookCategoryId") Integer bookCategoryId,
+      @Param("bookTagIds") List<Integer> bookTagIds,
+      @Param("bookTagCount") Integer bookTagCount,
+      Pageable pageable);
+```
+```
+  public static final String FIND_BOOKS_USING_TAG_FILTER_COUNT_QUERY =
+      // BUGFIX: provide custom count query to Spring JPA or else JPA will generate a count query
+      // with incorrect syntax when pagination is needed (for tags having a higher book count)
+      """
+      SELECT COUNT(DISTINCT b.id)
+      FROM books b
+      JOIN books_book_tags jt ON b.id = jt.book_id
+      WHERE (:readStatus IS NULL OR b.read_status = :readStatus)
+        AND (:bookCategoryId IS NULL OR b.book_category_id = :bookCategoryId)
+        AND (jt.book_tag_id IN :bookTagIds)
+      """;
+```
