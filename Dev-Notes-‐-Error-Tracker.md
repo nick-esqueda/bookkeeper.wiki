@@ -39,3 +39,33 @@ after rebooting, checked docker logs. below is output
 2024-06-13T04:45:34.152Z  INFO 1 --- [lacey-bees-book-inventory-api] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
 ```
 
+## Can't log in to AWS ECR from Windows
+
+On Window laptop, got this error when trying to do the login step before building/pushing new image to ECR
+
+```
+nicke@legion:~/programming/projects/lacey-bees-book-inventory/backend
+$ aws ecr-public get-login-password --region us-east-1 | docker login --username AWS --password-stdin public.ecr.aws/f0d1e9f6
+Error saving credentials: error storing credentials - err: exit status 1, out: `error storing credentials - err: exit status 1, out: `The stub received bad data.``
+```
+
+### Workaround
+
+Did this as a workaround 
+
+```
+nicke@legion:~/programming/projects/lacey-bees-book-inventory/backend
+$ cd ~/.docker/
+nicke@legion:~/.docker
+$ echo '{"auths": {"https://index.docker.io/v1/": {}}, "HttpHeaders": { "User-Agent": "Docker-Client/19.03.12 (windows)"}}' > ~/.docker/config.json
+nicke@legion:~/.docker
+$ cd -
+/c/Users/nicke/programming/projects/lacey-bees-book-inventory/backend
+nicke@legion:~/programming/projects/lacey-bees-book-inventory/backend
+$ aws ecr-public get-login-password --region us-east-1 | docker login --username AWS --password-stdin public.ecr.aws/f0d1e9f6
+WARNING! Your password will be stored unencrypted in C:\Users\nicke\.docker\config.json.
+Configure a credential helper to remove this warning. See
+https://docs.docker.com/engine/reference/commandline/login/#credential-stores
+
+Login Succeeded
+```
