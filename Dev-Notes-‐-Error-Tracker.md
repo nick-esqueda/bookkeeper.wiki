@@ -69,3 +69,64 @@ https://docs.docker.com/engine/reference/commandline/login/#credential-stores
 
 Login Succeeded
 ```
+
+## Docker buildx command failing
+
+After doing AWS ECR login, the command to create multi-architecture images failed, even after creating a docker builder.
+
+### Root cause
+
+The "default" builder was still being used, which uses the "docker" driver, which doesn't support multi-architecture. 
+
+Had to set the builder being used to a new one using `docker buildx use <name>`. Check below terminal session.
+
+NOTE: for some reason, `docker buildx use` wasn't switching to `mybuilder`. It switched to the `kind_joliot` random name builder though. Not sure why docker prevented using `mybuilder`.
+
+```
+nicke@legion:~/programming/projects/lacey-bees-book-inventory/backend
+$ docker buildx ls
+NAME/NODE           DRIVER/ENDPOINT                      STATUS    BUILDKIT   PLATFORMS
+kind_joliot         docker-container
+ \_ kind_joliot0     \_ desktop-linux                    running   v0.16.0    linux/amd64, linux/amd64/v2, linux/amd64/v3, linux/arm64, linux/riscv64, linux/ppc64le, linux/s390x, linux/386, linux/mips64le, linux/mips64, linux/arm/v7, linux/arm/v6
+mybuilder           docker-container
+ \_ mybuilder0       \_ npipe:////./pipe/docker_engine   running   v0.16.0    linux/amd64, linux/amd64/v2, linux/amd64/v3, linux/arm64, linux/riscv64, linux/ppc64le, linux/s390x, linux/386, linux/mips64le, linux/mips64, linux/arm/v7, linux/arm/v6
+default*            docker
+ \_ default          \_ default                          running   v0.15.2    linux/amd64, linux/amd64/v2, linux/amd64/v3, linux/arm64, linux/riscv64, linux/ppc64le, linux/s390x, linux/386, linux/mips64le, linux/mips64, linux/arm/v7, linux/arm/v6
+desktop-linux       docker
+ \_ desktop-linux    \_ desktop-linux                    running   v0.15.2    linux/amd64, linux/amd64/v2, linux/amd64/v3, linux/arm64, linux/riscv64, linux/ppc64le, linux/s390x, linux/386, linux/mips64le, linux/mips64, linux/arm/v7, linux/arm/v6
+nicke@legion:~/programming/projects/lacey-bees-book-inventory/backend
+$ docker buildx use mybuilder
+nicke@legion:~/programming/projects/lacey-bees-book-inventory/backend
+$ docker buildx ls
+NAME/NODE           DRIVER/ENDPOINT                      STATUS    BUILDKIT   PLATFORMS
+kind_joliot         docker-container
+ \_ kind_joliot0     \_ desktop-linux                    running   v0.16.0    linux/amd64, linux/amd64/v2, linux/amd64/v3, linux/arm64, linux/riscv64, linux/ppc64le, linux/s390x, linux/386, linux/mips64le, linux/mips64, linux/arm/v7, linux/arm/v6
+mybuilder           docker-container
+ \_ mybuilder0       \_ npipe:////./pipe/docker_engine   running   v0.16.0    linux/amd64, linux/amd64/v2, linux/amd64/v3, linux/arm64, linux/riscv64, linux/ppc64le, linux/s390x, linux/386, linux/mips64le, linux/mips64, linux/arm/v7, linux/arm/v6
+default*            docker
+ \_ default          \_ default                          running   v0.15.2    linux/amd64, linux/amd64/v2, linux/amd64/v3, linux/arm64, linux/riscv64, linux/ppc64le, linux/s390x, linux/386, linux/mips64le, linux/mips64, linux/arm/v7, linux/arm/v6
+desktop-linux       docker
+ \_ desktop-linux    \_ desktop-linux                    running   v0.15.2    linux/amd64, linux/amd64/v2, linux/amd64/v3, linux/arm64, linux/riscv64, linux/ppc64le, linux/s390x, linux/386, linux/mips64le, linux/mips64, linux/arm/v7, linux/arm/v6
+nicke@legion:~/programming/projects/lacey-bees-book-inventory/backend
+$ docker buildx use kind_joliot
+nicke@legion:~/programming/projects/lacey-bees-book-inventory/backend
+$ docker buildx ls
+NAME/NODE           DRIVER/ENDPOINT                      STATUS    BUILDKIT   PLATFORMS
+kind_joliot*        docker-container
+ \_ kind_joliot0     \_ desktop-linux                    running   v0.16.0    linux/amd64, linux/amd64/v2, linux/amd64/v3, linux/arm64, linux/riscv64, linux/ppc64le, linux/s390x, linux/386, linux/mips64le, linux/mips64, linux/arm/v7, linux/arm/v6
+mybuilder           docker-container
+ \_ mybuilder0       \_ npipe:////./pipe/docker_engine   running   v0.16.0    linux/amd64, linux/amd64/v2, linux/amd64/v3, linux/arm64, linux/riscv64, linux/ppc64le, linux/s390x, linux/386, linux/mips64le, linux/mips64, linux/arm/v7, linux/arm/v6
+default             docker
+ \_ default          \_ default                          running   v0.15.2    linux/amd64, linux/amd64/v2, linux/amd64/v3, linux/arm64, linux/riscv64, linux/ppc64le, linux/s390x, linux/386, linux/mips64le, linux/mips64, linux/arm/v7, linux/arm/v6
+desktop-linux       docker
+ \_ desktop-linux    \_ desktop-linux                    running   v0.15.2    linux/amd64, linux/amd64/v2, linux/amd64/v3, linux/arm64, linux/riscv64, linux/ppc64le, linux/s390x, linux/386, linux/mips64le, linux/mips64, linux/arm/v7, linux/arm/v6
+nicke@legion:~/programming/projects/lacey-bees-book-inventory/backend
+$ aws ecr-public get-login-password --region us-east-1 | docker login --username AWS --password-stdin public.ecr.aws/f0d1e9f6
+WARNING! Your password will be stored unencrypted in C:\Users\nicke\.docker\config.json.
+Configure a credential helper to remove this warning. See
+https://docs.docker.com/engine/reference/commandline/login/#credential-stores
+
+Login Succeeded
+nicke@legion:~/programming/projects/lacey-bees-book-inventory/backend
+$ docker buildx build --platform linux/amd64,linux/arm64 -t public.ecr.aws/f0d1e9f6/lacey-bees-book-inventory-image-repo:latest --push .
+```
