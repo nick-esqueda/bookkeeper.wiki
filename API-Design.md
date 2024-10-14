@@ -36,3 +36,6 @@
 
 `DELETE /book-tags/{tagId}`
 
+## Stats
+
+`GET /stats`
