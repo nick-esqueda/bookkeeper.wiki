@@ -1,6 +1,6 @@
 # Main Purpose 
 
-keep an inventory of books lacey has, and record what she's read/not read.
+Inventory to keep track of Lacey's physical book collection, and what she has or hasn't read.
 
 # Requirements & Features
 
@@ -47,6 +47,29 @@ search through books
 book tags
   - "tag" books with certain tags, ex: "summer", "scary", "wholesome"
 
+# Feature Ideas
+
+Stats page
+
+* Stats on all books/categories/tags
+
+* Charts/graphs
+
+* Top X books/categories/tags for some criteria
+
+Home page
+
+* Show some stats - simple overview, not as in depth as stats page
+
+* Last 5 recently added books with dates
+
+* Quick links to add book/create category/manage tags
+
+  * allow managing tags in a section on the home page
+
+Splash page
+
+* Overview of features and purpose of the web app
 
 # API Endpoints
 
