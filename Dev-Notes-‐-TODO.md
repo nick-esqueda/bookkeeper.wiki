@@ -2,11 +2,17 @@
 
 - modal styles
 
-- placeholders on forms
+- placeholders on forms (modals, search)
 
 - remove spinners and use placeholders in all places
 
 - fresh account/zero record scenarios
+
+  - "n/a"
+
+  - "Add a book to see them here" ("add a book" can be a link that shows the add book modal)
+
+  - "Add a book in this category to see them here"
 
 - edit category button on category page
 
