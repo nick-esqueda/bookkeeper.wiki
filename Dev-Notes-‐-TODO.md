@@ -23,6 +23,10 @@
 
 # BACKLOG
 
+toasts for successful/unsuccessful book/tag/category create/update/delete
+
+background color/gradient
+
 implement pagination for GET /tags
 
 implement search for GET /tags
@@ -36,10 +40,6 @@ restructure UI components: pages should not load data (useEffect)
 ! trim inputs on UI - don't allow whitespace for a non-nullable field
 
 ! trim input on backend before persisting
-
-styles: color scheme, background, etc
-
-- navbar color: pink? gradient pink to green?
 
 handle 404s on UI
 
