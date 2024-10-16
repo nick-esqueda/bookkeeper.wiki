@@ -1,39 +1,31 @@
 # TODO NOW
 
-book tags (summer, scary, etc)
+- modal styles
 
-- modify Book APIs/tests to include book tag info
+- placeholders on forms
 
-  - need to modify the POST /book API to include bookTagIds that you want to have the book associated with.
+- remove spinners and use placeholders in all places
 
-  - on the UI, user can add multiple tags to a form field while creating a book.
+- fresh account/zero record scenarios
 
-  - will also be the same when editing the book.
+- edit category button on category page
 
-- implement pagination for GET /tags
+- right panel fade in for book page
 
-- implement search for GET /tags
+- BUG: mobile browser UI - navbar always open, items not aligned properly, bug when clicking to collapse
 
-- frontend
+- replace favicon
 
-BUG: on cookbooks page, last item in page 0 is getting sent again as 1st item on page 1??
+- health check endpoint
 
-BUG: Add Book button not aligned now after collapseOnClick nav changes
-
-mobile UI: clicking add book button should close the navbar menu
-
-replace favicon
-
-health check endpoint
-
-store application logs
+- store backend API log messages
 
 
 # BACKLOG
 
-fix screen shifting when searching
+implement pagination for GET /tags
 
-- happens when search results go from >=2 rows down to 1 row
+implement search for GET /tags
 
 restructure UI components: pages should not load data (useEffect)
 
