@@ -6,6 +6,8 @@
 
 - remove spinners and use placeholders in all places
 
+- right panel fade in for book page
+
 - fresh account/zero record scenarios
 
   - "n/a"
@@ -13,10 +15,6 @@
   - "Add a book to see them here" ("add a book" can be a link that shows the add book modal)
 
   - "Add a book in this category to see them here"
-
-- edit category button on category page
-
-- right panel fade in for book page
 
 - BUG: mobile browser UI - navbar always open, items not aligned properly, bug when clicking to collapse
 
