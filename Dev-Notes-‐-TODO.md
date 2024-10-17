@@ -1,5 +1,7 @@
 # TODO NOW
 
+- switch DNS -> laceyburns.com
+
 - modal styles
 
 - placeholders on forms (modals, search)
