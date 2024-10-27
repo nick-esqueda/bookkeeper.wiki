@@ -22,7 +22,6 @@ Runs on pushes/pull requests to the `main` branch
 
 - [TBD]
 
-
 ## Resources
 
 Below are resources I used to create the workflow.
@@ -32,3 +31,7 @@ Below are resources I used to create the workflow.
 - [GitHub Docs](https://docs.github.com/en/actions/security-for-github-actions/security-hardening-your-deployments/configuring-openid-connect-in-amazon-web-services)
 
 - [YouTube Video](https://www.youtube.com/watch?v=aOoRaVuh8Lc)
+
+### Logging in to ECR
+
+- [ECR Login GitHub Action](https://github.com/aws-actions/amazon-ecr-login)
