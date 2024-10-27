@@ -1,0 +1,34 @@
+# CI/CD Pipeline via GitHub Actions
+
+## About
+
+Runs on pushes or pull requests to the `main` branch
+
+## High-level Steps
+
+### Backend
+
+- Set up the GH Actions runner to handle cross-platform (arm64/amd64) Docker images
+
+- Set up credentials on the runner & assume an AWS IAM Role
+
+- Log in to AWS ECR via IAM Role
+
+- Build and test the Spring Boot REST API via Maven
+
+- Build and push a Docker image of the app to the ECR repo
+
+### Frontend
+
+- <TBD>
+
+
+# Resources
+
+Check below for resourced used to create the workflow
+
+Configuring an AWS Role for GitHub Actions
+
+- [GitHub Docs](https://docs.github.com/en/actions/security-for-github-actions/security-hardening-your-deployments/configuring-openid-connect-in-amazon-web-services)
+
+- [YouTube Video](https://www.youtube.com/watch?v=aOoRaVuh8Lc)
