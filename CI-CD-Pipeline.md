@@ -14,7 +14,7 @@ Runs on pushes/pull requests to the `main` branch
 
 - Log in to AWS ECR via IAM Role
 
-- Build and test the Spring Boot REST API via Maven
+- Build and run tests on the Spring Boot REST API via Maven
 
 - Build and push a Docker image of the app to the ECR repo
 
