@@ -28,6 +28,22 @@ Runs on pushes/pull requests to the `main` branch
 
 - Start a CloudFront invalidation to refresh the cache
 
+## Tech Details
+
+### IAM Role
+
+There is an IAM role named `github-actions-role` in my AWS account with the proper permissions to interact with S3, CloudFront, ECR, etc.
+
+The role is configured (via trust policy) to allow GitHub Actions (in this repo) to assume that role. GitHub is configured as an Identity Provider in IAM, allowing for it to be trusted as a web identity.
+
+> Q: Why not use an IAM User?
+
+> A: Using an IAM role allows for us to avoid managing AWS access keys as secrets in the repo. New short-lived credentials are received for each job, making the pipeline more secure.
+
+### Cross-platform Images
+
+We need the backend job to support cross-platform images because the destination EC2 instance is a t2.small, which uses arm64 architecture. Development machines may be using amd64, so the Docker image should support both for portability.
+
 ## Resources
 
 Below are resources I used to create the workflow.
