@@ -10,7 +10,7 @@ Runs on pushes/pull requests to the `main` branch
 
 - Set up the GH Actions runner to handle cross-platform (arm64/amd64) Docker images
 
-- Set up credentials on the runner & assume an AWS IAM Role
+- Set up AWS credentials on the runner & assume an IAM Role
 
 - Log in to AWS ECR via IAM Role
 
@@ -20,7 +20,13 @@ Runs on pushes/pull requests to the `main` branch
 
 ### Frontend
 
-- [TBD]
+- Set up AWS credentials on the runner & assume an IAM Role
+
+- Build the React app after setting up dependencies
+
+- Push the React build to S3
+
+- Start a CloudFront invalidation to refresh the cache
 
 ## Resources
 
