@@ -228,8 +228,6 @@ sudo umount /mnt/ebs-volume
 
 # CERTBOT NOTES
 
-NOTE! don't need to do any certbot stuff now - app will not use HTTPS to work around lacey's browser cert issue.
-
 INTRUCTIONS TO GENERATE & INSTALL CERT
 
 set up TLS cert 
@@ -242,12 +240,12 @@ NOTE: make sure you create an A record in your DNS settings for EC2's IP before 
 sudo amazon-linux-extras install epel -y
 sudo yum install -y certbot python-certbot-nginx
 sudo systemctl stop nginx
-sudo certbot --nginx -d api.laceybeesbookinventory.nickesqueda.com
+sudo certbot --nginx -d api.books.laceyburns.com
 ```
 
 double check the config modified by certbot
 
-`sudo vi /etc/nginx/conf.d/api.laceybeesbookinventory.nickesqueda.com.conf`
+`sudo vi /etc/nginx/conf.d/api.books.laceyburns.com.conf`
 
 `sudo systemctl start nginx`
 
