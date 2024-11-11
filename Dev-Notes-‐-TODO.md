@@ -1,9 +1,5 @@
 # TODO NOW
 
-- modal styles
-
-- placeholders on forms (modals, search)
-
 - remove spinners and use placeholders in all places
 
 - right panel fade in for book page
