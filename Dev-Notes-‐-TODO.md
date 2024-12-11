@@ -2,6 +2,8 @@
 
 - right panel fade in for book page
 
+- add images/texture to background
+
 - fresh account/zero record scenarios
 
   - "n/a"
