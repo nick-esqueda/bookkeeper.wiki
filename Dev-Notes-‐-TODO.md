@@ -1,7 +1,5 @@
 # TODO NOW
 
-- remove spinners and use placeholders in all places
-
 - right panel fade in for book page
 
 - fresh account/zero record scenarios
@@ -13,6 +11,8 @@
   - "Add a book in this category to see them here"
 
 - BUG: mobile browser UI - navbar always open, items not aligned properly, bug when clicking to collapse
+
+- change unread & DNF stat cards to have full background (use any color) (requirement from lacey)
 
 - replace favicon
 
